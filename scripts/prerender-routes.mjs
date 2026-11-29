@@ -392,7 +392,7 @@ const faqData={
     ],
     [
       "How much does the Chapter Practice Pack cost?",
-      "The separate Chapter Practice Pack costs ₹99 from activation and covers all in-app practice tests and question sets, excluding the mock-test series."
+      "The separate Chapter Practice Pack costs ₹99. Check the app membership screen for its current access validity before purchasing. It covers all in-app practice tests and question sets, excluding the mock-test series."
     ],
     [
       "How much does the Mock Test Series cost?",
