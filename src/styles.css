@@ -2182,3 +2182,28 @@ html[data-theme="dark"] .app-comparison-smartprep h3,html[data-theme="dark"] .ap
 html[data-theme="dark"] .app-comparison-tool-lists article{border-color:#354e61;background:#1b3042}
 html[data-theme="dark"] .app-comparison-tool-lists ul{color:#bdcbd7}
 @media(max-width:720px){.app-comparison-tool-lists{grid-template-columns:1fr}.app-comparison-tool-lists ul{grid-template-columns:1fr 1fr}}
+
+
+/* App landing page: visible feature comparison and transparent pricing */
+.app-download-comparison{padding:clamp(42px,6vw,76px) 0;background:linear-gradient(145deg,#f4faf7,#edf5f4);border-top:1px solid #dce9e4;border-bottom:1px solid #dce9e4}
+.app-download-comparison .app-section-intro{max-width:760px;margin:0 auto 26px;text-align:center}
+.app-download-comparison .app-section-intro h2{font:800 clamp(27px,4vw,38px)/1.15 Manrope,sans-serif;letter-spacing:-.8px;color:#15334a;margin:9px 0}
+.app-download-comparison .app-section-intro p{color:#607486;font-size:14px;line-height:1.7}
+.app-download-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.app-download-compare-grid article{padding:22px;border:1px solid #d9e7e0;border-radius:18px;background:#fff}
+.app-download-compare-grid article>span,.app-download-pricing small{font-size:10px;font-weight:900;letter-spacing:1px;color:#16805e}
+.app-download-compare-grid h3{margin:9px 0 13px;color:#18354b;font:800 19px Manrope,sans-serif}
+.app-download-compare-grid ul{display:grid;gap:9px;padding-left:19px;margin:0;color:#566d7e;font-size:13px;line-height:1.6}
+.app-download-pricing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.app-download-pricing>div{padding:18px;border:1px solid #d9e7e0;border-radius:16px;background:#fff}
+.app-download-pricing small{display:block}
+.app-download-pricing b{display:block;margin:8px 0;color:#126345;font:800 25px Manrope,sans-serif}
+.app-download-pricing p,.app-download-compare-note{margin:0;color:#607486;font-size:12px;line-height:1.65}
+.app-download-compare-note{margin-top:14px}
+.app-download-comparison .actions{justify-content:center;margin-top:20px}
+html[data-theme="dark"] .app-download-comparison{background:linear-gradient(145deg,#14283a,#172e3d);border-color:#31485c}
+html[data-theme="dark"] .app-download-comparison .app-section-intro h2,html[data-theme="dark"] .app-download-compare-grid h3{color:#edf6fb}
+html[data-theme="dark"] .app-download-comparison .app-section-intro p,html[data-theme="dark"] .app-download-compare-grid ul,html[data-theme="dark"] .app-download-pricing p,html[data-theme="dark"] .app-download-compare-note{color:#bdcbd7}
+html[data-theme="dark"] .app-download-compare-grid article,html[data-theme="dark"] .app-download-pricing>div{background:#1b3042;border-color:#354e61}
+html[data-theme="dark"] .app-download-pricing b{color:#8ee0b6}
+@media(max-width:720px){.app-download-compare-grid,.app-download-pricing{grid-template-columns:1fr}}
