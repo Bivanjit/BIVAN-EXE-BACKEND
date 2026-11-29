@@ -2297,3 +2297,7 @@ html[data-theme="dark"] .compare-price-grid article strong{color:#8ee0b6}
 html[data-theme="dark"] .compare-honesty{background:#172e3c;border-color:#354e61;color:#edf5fb}
 html[data-theme="dark"] .compare-honesty p{color:#bdcbd7}
 @media(max-width:760px){.compare-table-head,.compare-table-row{grid-template-columns:1fr}.compare-table-head>div+div,.compare-table-row>div+div{border-top:0}.compare-tool-grid,.compare-workspace-grid,.compare-app-grid,.compare-price-grid{grid-template-columns:1fr}.compare-hero h1{letter-spacing:-1.8px}.compare-table-head>div,.compare-table-row>div{padding:18px}.compare-intelligence,.compare-app-section,.compare-final-cta{padding:58px 0}}
+
+html[data-theme="dark"] .drawer-group-head>a{color:#eaf2ff}
+html[data-theme="dark"] .menu-btn{color:#eaf2ff}
+html[data-theme="dark"] .compare-price-grid article>span,html[data-theme="dark"] .compare-table-head span{color:#a9bfd2}
