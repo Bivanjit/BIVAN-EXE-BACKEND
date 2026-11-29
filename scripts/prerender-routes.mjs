@@ -490,7 +490,7 @@ async function normalizeHtmlCanonicals(directory = "dist", relative = "") {
 
     const route = rel === "index.html"
       ? "/"
-      : "/" + rel.replace(/\/g, "/").replace(/(?:^|\/)index\.html$/i, "").replace(/\/$/, "");
+      : "/" + rel.replace(/(?:^|\/)index\.html$/i, "").replace(/\/$/, "");
     const canonical = origin + route;
     html = html.replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>\s*/gi, "");
     html = html.replace("</head>", '<link rel="canonical" href="' + canonical + '" />\n  </head>');
