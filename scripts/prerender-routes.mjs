@@ -11,7 +11,7 @@ const routes=[
  ["/practice/mathematics","Mathematics Practice | SmartPrep Axom","Practise Mathematics questions and build problem-solving confidence for Assam CEE."],
  ["/test-series","Assam CEE 2027 Test Series","Explore structured mock-test preparation for Assam CEE 2027."],
  ["/pricing","Pricing | SmartPrep Axom","Review SmartPrep Axom learning plans, access details and pricing information."],
- ["/app","SmartPrep Axom Android App","Learn about and download the SmartPrep Axom Android app."],
+ ["/app","Assam CEE Preparation App | SmartPrep Axom","Download the SmartPrep Axom Android app for Assam CEE chapter practice, PYQs, mock tests, study planning and progress tracking. Explore free website resources and separate optional app plans."],
  ["/reviews","Student Reviews | SmartPrep Axom","Read student feedback about SmartPrep Axom."],
  ["/community","SmartPrep Axom Community","Learn about the SmartPrep Axom student community."],
  ["/faq","Frequently Asked Questions | SmartPrep Axom","Find answers about SmartPrep Axom, Assam CEE preparation and app access."],
