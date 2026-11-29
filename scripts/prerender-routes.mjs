@@ -1,4 +1,4 @@
-import {mkdir,readFile,writeFile} from "node:fs/promises";
+import {mkdir,readFile,writeFile,readdir} from "node:fs/promises";
 import {dirname,join} from "node:path";
 
 const origin="https://smartprepaxom.bronaxis.in";
@@ -461,5 +461,54 @@ const sitemap = [
   ""
 ].join("\n");
 await writeFile("dist/sitemap.xml", sitemap, "utf8");
+
+/*
+ * Canonical safety pass: normalize every generated HTML document after
+ * prerendering so stale template canonicals or duplicate tags cannot leak
+ * into production. Public routes get one self-referencing canonical.
+ * Admin routes remain noindex and have no canonical declaration.
+ */
+async function normalizeHtmlCanonicals(directory = "dist", relative = "") {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const absolute = join(directory, entry.name);
+    const rel = relative ? join(relative, entry.name) : entry.name;
+    if (entry.isDirectory()) {
+      await normalizeHtmlCanonicals(absolute, rel);
+      continue;
+    }
+    if (!entry.isFile() || !entry.name.endsWith(".html")) continue;
+
+    let html = await readFile(absolute, "utf8");
+    const isAdmin = rel === "admin/index.html" ||
+      rel.startsWith("admin/") ||
+      rel === "admin.html";
+    if (isAdmin) {
+      html = html.replace(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*>\\s*/gi, "");
+      await writeFile(absolute, html, "utf8");
+      continue;
+    }
+
+    const route = rel === "index.html"
+      ? "/"
+      : "/" + rel.replace(/\\/g, "/").replace(/(?:^|\\/)index\\.html$/i, "").replace(/\\/$/, "");
+    const canonical = origin + route;
+    html = html.replace(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*>\\s*/gi, "");
+    html = html.replace("</head>", '<link rel="canonical" href="' + canonical + '" />\\n  </head>');
+    html = html.replace(/<meta\\b(?=[^>]*\\bproperty=["']og:url["'])[^>]*>/gi, "");
+    html = html.replace("</head>", '<meta property="og:url" content="' + canonical + '" />\\n  </head>');
+    await writeFile(absolute, html, "utf8");
+  }
+}
+await normalizeHtmlCanonicals();
+
+const rootHtml = await readFile("dist/index.html", "utf8");
+const rootCanonicalMatches = rootHtml.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*>/gi) || [];
+if (rootCanonicalMatches.length !== 1 || !rootCanonicalMatches[0].includes(origin + "/")) {
+  throw new Error("Canonical validation failed for homepage.");
+}
+if (sitemap.includes("smartprep-axom.pages.dev")) {
+  throw new Error("Sitemap contains the legacy Pages hostname.");
+}
+
 
 console.log(`Generated ${routes.length} public route metadata documents and 3 noindex admin documents.`);
