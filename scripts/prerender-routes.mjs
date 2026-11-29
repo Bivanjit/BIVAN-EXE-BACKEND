@@ -483,26 +483,26 @@ async function normalizeHtmlCanonicals(directory = "dist", relative = "") {
       rel.startsWith("admin/") ||
       rel === "admin.html";
     if (isAdmin) {
-      html = html.replace(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*>\\s*/gi, "");
+      html = html.replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>\s*/gi, "");
       await writeFile(absolute, html, "utf8");
       continue;
     }
 
     const route = rel === "index.html"
       ? "/"
-      : "/" + rel.replace(/\\/g, "/").replace(/(?:^|\\/)index\\.html$/i, "").replace(/\\/$/, "");
+      : "/" + rel.replace(/\/g, "/").replace(/(?:^|\/)index\.html$/i, "").replace(/\/$/, "");
     const canonical = origin + route;
-    html = html.replace(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*>\\s*/gi, "");
-    html = html.replace("</head>", '<link rel="canonical" href="' + canonical + '" />\\n  </head>');
-    html = html.replace(/<meta\\b(?=[^>]*\\bproperty=["']og:url["'])[^>]*>/gi, "");
-    html = html.replace("</head>", '<meta property="og:url" content="' + canonical + '" />\\n  </head>');
+    html = html.replace(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>\s*/gi, "");
+    html = html.replace("</head>", '<link rel="canonical" href="' + canonical + '" />\n  </head>');
+    html = html.replace(/<meta\b(?=[^>]*\bproperty=["']og:url["'])[^>]*>/gi, "");
+    html = html.replace("</head>", '<meta property="og:url" content="' + canonical + '" />\n  </head>');
     await writeFile(absolute, html, "utf8");
   }
 }
 await normalizeHtmlCanonicals();
 
 const rootHtml = await readFile("dist/index.html", "utf8");
-const rootCanonicalMatches = rootHtml.match(/<link\\b(?=[^>]*\\brel=["']canonical["'])[^>]*>/gi) || [];
+const rootCanonicalMatches = rootHtml.match(/<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>/gi) || [];
 if (rootCanonicalMatches.length !== 1 || !rootCanonicalMatches[0].includes(origin + "/")) {
   throw new Error("Canonical validation failed for homepage.");
 }
