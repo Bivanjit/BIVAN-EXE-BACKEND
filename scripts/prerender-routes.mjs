@@ -11,7 +11,7 @@ const routes=[
  ["/practice/mathematics","Mathematics Practice | SmartPrep Axom","Practise Mathematics questions and build problem-solving confidence for Assam CEE."],
  ["/test-series","Assam CEE 2027 Test Series","Explore structured mock-test preparation for Assam CEE 2027."],
  ["/pricing","Pricing | SmartPrep Axom","Review SmartPrep Axom learning plans, access details and pricing information."],
- ["/app","SmartPrep Axom Android App","Learn about and download the SmartPrep Axom Android app."],
+ ["/app","Assam CEE Preparation App | SmartPrep Axom","Download the SmartPrep Axom Android app for Assam CEE chapter practice, PYQs, mock tests, study planning and progress tracking. Explore free website resources and separate optional app plans."],
  ["/reviews","Student Reviews | SmartPrep Axom","Read student feedback about SmartPrep Axom."],
  ["/community","SmartPrep Axom Community","Learn about the SmartPrep Axom student community."],
  ["/faq","Frequently Asked Questions | SmartPrep Axom","Find answers about SmartPrep Axom, Assam CEE preparation and app access."],
@@ -67,7 +67,7 @@ const routes=[
  ["/admission-navigator","Assam CEE Admission Navigator | SmartPrep Axom","Organise counselling preparation and official-source checks."],
  ["/my-cee-journey","My Assam CEE Preparation Journey | SmartPrep Axom","Track personal Assam CEE preparation milestones in this browser."],
  ["/my-target-card","Assam CEE Target Card Generator | SmartPrep Axom","Create a personal Assam CEE target card."],
- ["/app/features","SmartPrep Axom Android App Features","Explore Android app learning, practice and revision features."],
+ ["/app/features","Assam CEE Preparation App Features | SmartPrep Axom","Explore a connected Assam CEE preparation app with chapter practice, PYQs, mock tests, study tools, progress tracking, rank and college references. Compare free website access with optional ₹99 practice and ₹149/year mock-test add-ons."],
  ["/cee-outlook","Assam CEE Chapter Outlook | SmartPrep Axom","Explore available historical chapter question trends and revision priorities."]
 ];
 for(let y=2018;y<=2026;y++) routes.push(["/previous-papers/"+y,"Assam CEE "+y+" Question Paper – Free PDF Download | SmartPrep Axom","Download the published Assam CEE "+y+" question paper PDF free, without login or signup."]);
@@ -192,6 +192,13 @@ const seoContent={
     "Built by a student, for every Assam CEE aspirant",
     "SmartPrep Axom began as a student-built project with a simple goal: make useful Assam CEE preparation resources easier to find without clutter or forced website signup. The public website brings together exam guides, published PYQ downloads and reference tools for Physics, Chemistry and Mathematics.",
     "The project is being developed for students across Assam, including those using slower mobile connections. English and Assamese learning support is available where the relevant content has been prepared. Public website resources are free; optional app plans and current inclusions are described in the app before activation."
+  ],
+  "/app/features": [
+    "Assam CEE preparation app with practice, PYQs and study tools",
+    "Looking for an Assam CEE preparation app? SmartPrep Axom connects chapter-wise practice, published previous-year question resources, mock-test access, study planning, progress tracking and CEE Intelligence in one preparation ecosystem. The public website keeps its guides, published PYQ downloads and public intelligence tools free to access without a website subscription.",
+    "The Android app has two optional and separate one-year purchases: the Chapter Practice Pack at ₹99 for all in-app practice tests and question sets, excluding the mock-test series, and the Mock Test Series at ₹149/year. The mock-test series does not include the practice pack. These payments help support hosting, database, storage, bandwidth, security and maintenance costs.",
+    "CEE Intelligence includes the dashboard, chapter-wise PYQ trends, CEE Chapter Outlook, exam difficulty analysis, CEE 2027 predictions, marks-to-rank predictor, college predictor, cutoff explorer, exam guide and PYQ archive. CEE Workspace includes Workspace Home, Daily 10, Chapter Intelligence, Admission Navigator, My College Path, My CEE Journey and My CEE Target Card.",
+    "App tools include custom and mixed practice, answer review, Mistake Notebook, saved questions, study timer, subject tracking, planner and reminders, XP, weekly leagues, leaderboard, achievements, profile, notifications, language preferences, light and dark themes, account security and membership support. Feature availability depends on published content and the current app version."
   ],
   "/faq": [
     "SmartPrep Axom FAQ: free Assam CEE resources, PYQs and predictors",
@@ -378,6 +385,24 @@ const faqData={
       "Use the latest DTE Assam counselling notice, official seat matrix and ASTU merit information before preparing a preference list."
     ]
   ],
+  "/app/features": [
+    [
+      "Is SmartPrep Axom a free Assam CEE preparation app?",
+      "The public website, published PYQ downloads and public CEE intelligence tools are free. The Android app also has optional paid add-ons for expanded practice and the mock-test series."
+    ],
+    [
+      "How much does the Chapter Practice Pack cost?",
+      "The separate Chapter Practice Pack costs ₹99. Check the app membership screen for its current access validity before purchasing. It covers all in-app practice tests and question sets, excluding the mock-test series."
+    ],
+    [
+      "How much does the Mock Test Series cost?",
+      "The separate Android app Mock Test Series costs ₹149 for one year from activation. It does not include the Chapter Practice Pack."
+    ],
+    [
+      "Why are there optional app payments?",
+      "They help support recurring hosting, database, storage, bandwidth, security and maintenance costs."
+    ]
+  ],
   "/about": [
     [
       "Who built SmartPrep Axom?",
@@ -411,7 +436,8 @@ function staticSeoBody(path,title,description){
  const pdfUrl="https://yydstdwknkgqelbxnvre.supabase.co/storage/v1/object/public/pyq-papers/2026/1795620386027-cee-2026.pdf";
  const paperHtml=paper2026?'<section aria-labelledby="paper-download"><h2 id="paper-download">Download Assam CEE 2026 question paper PDF</h2><p>The published Assam CEE 2026 paper is available as a free PDF. It contains the complete paper file for offline reading and timed practice.</p><p><strong>Exam format:</strong> 120 MCQs · 40 each in Physics, Chemistry and Mathematics · 180 minutes · 480 maximum marks.</p><p><strong>Marking scheme (2026):</strong> +4 correct · −1 incorrect · 0 unattempted.</p><p><a href="'+pdfUrl+'" rel="noopener" type="application/pdf" aria-label="Download Assam CEE 2026 question paper PDF">Download Assam CEE 2026 Question Paper PDF (Free)</a></p><p><a href="/previous-papers">Browse all Assam CEE previous-year question papers</a></p></section><script type="application/ld+json">'+JSON.stringify({"@context":"https://schema.org","@type":"DigitalDocument","name":"Assam CEE 2026 Question Paper","description":"Published Assam CEE 2026 question paper PDF. Free public download from SmartPrep Axom.","url":origin+path,"encodingFormat":"application/pdf","contentUrl":pdfUrl,"inLanguage":"en"})+'</script>':'';
  const faqHtml=faq?'<section aria-labelledby="seo-faq"><h2 id="seo-faq">Frequently asked questions</h2>'+faq.map(function(pair){return '<h3>'+esc(pair[0])+'</h3><p>'+esc(pair[1])+'</p>';}).join('')+'</section><script type="application/ld+json">'+JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(function(pair){return {"@type":"Question",name:pair[0],acceptedAnswer:{"@type":"Answer",text:pair[1]}};})})+'</script>':'';
- return '<main class="container page" aria-label="'+esc(title)+'"><h1>'+esc(heading)+'</h1>'+paragraphs.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+paperHtml+'<nav aria-label="Related SmartPrep Axom resources"><h2>Explore more free resources</h2><ul>'+links.map(function(pair){return '<li><a href="'+pair[1]+'">'+esc(pair[0])+'</a></li>';}).join('')+'</ul></nav>'+faqHtml+'</main>';
+ const appSchema=path==="/app/features"?'<script type="application/ld+json">'+JSON.stringify({"@context":"https://schema.org","@type":"SoftwareApplication","name":"SmartPrep Axom Android App","applicationCategory":"EducationalApplication","operatingSystem":"Android","url":origin+"/app/features","description":"Assam CEE preparation app with chapter practice, PYQs, mock tests, study planning and progress tracking.","offers":[{"@type":"Offer","price":"0","priceCurrency":"INR","description":"Free public website resources and available core access."},{"@type":"Offer","price":"99","priceCurrency":"INR","description":"Separate Chapter Practice Pack for all in-app practice tests and question sets, excluding the mock-test series."},{"@type":"Offer","price":"149","priceCurrency":"INR","description":"Separate one-year Android app Mock Test Series. Does not include the Chapter Practice Pack."}]})+'</script>':'';
+ return '<main class="container page" aria-label="'+esc(title)+'"><h1>'+esc(heading)+'</h1>'+paragraphs.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+paperHtml+'<nav aria-label="Related SmartPrep Axom resources"><h2>Explore more free resources</h2><ul>'+links.map(function(pair){return '<li><a href="'+pair[1]+'">'+esc(pair[0])+'</a></li>';}).join('')+'</ul></nav>'+faqHtml+appSchema+'</main>';
 }
 function esc(value){return value.replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;");}
 function setMeta(html,selector,replacement){
