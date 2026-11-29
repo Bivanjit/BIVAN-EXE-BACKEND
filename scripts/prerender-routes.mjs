@@ -1,7 +1,7 @@
 import {mkdir,readFile,writeFile} from "node:fs/promises";
 import {dirname,join} from "node:path";
 
-const origin="https://smartprep-axom.pages.dev";
+const origin="https://smartprepaxom.bronaxis.in";
 const routes=[
  ["/about","About SmartPrep Axom","Learn about SmartPrep Axom, an independent Assam CEE preparation project and its study resources."],
  ["/about-developer","About the Developer | SmartPrep Axom","Read the story behind SmartPrep Axom: an independent Assam CEE preparation project built by an aspirant to make useful study resources easier to access and affordable."],
