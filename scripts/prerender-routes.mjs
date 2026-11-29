@@ -473,12 +473,74 @@ for(const path of ["/admin","/admin/login","/admin/intelligence"]){
 // Generate sitemap.xml from the same source of truth as the prerendered public pages.
 // Keep the homepage in the sitemap and update lastmod on each successful build.
 const buildDate = new Date().toISOString().slice(0, 10);
-const sitemapPaths = ["/", ...routes.map(([path]) => path)];
+// Keep the sitemap focused on canonical, index-worthy public landing pages.
+// Parent pages are included when they are real routes (for example /analytics and /practice).
+// Utility/personal-state pages, legal boilerplate, and duplicate thin destinations stay out.
+const sitemapPaths = [
+  "/",
+  "/about",
+  "/about-developer",
+  "/practice",
+  "/practice/physics",
+  "/practice/chemistry",
+  "/practice/mathematics",
+  "/test-series",
+  "/app",
+  "/app/features",
+  "/compare",
+  "/faq",
+  "/contact",
+  "/exam-guide",
+  "/analytics",
+  "/analytics/pyq-analysis",
+  "/analytics/question-bank",
+  "/analytics/exam-difficulty",
+  "/analytics/cee-2027-predictions",
+  "/analytics/college-cutoff-analysis",
+  "/predictor/rank",
+  "/predictor/marks-to-rank",
+  "/predictor/college",
+  "/cee-outlook",
+  "/assam-cee-2027",
+  "/assam-cee-pyq",
+  "/assam-cee-chapter-wise-pyq",
+  "/assam-cee-marks-vs-rank",
+  "/assam-cee-exam-pattern",
+  "/assam-cee-syllabus",
+  "/assam-cee-cutoff",
+  "/assam-cee-strategy",
+  "/assam-cee-mock-test",
+  "/assam-cee-rank-predictor",
+  "/assam-cee-college-predictor",
+  "/how-to-crack-assam-cee",
+  "/assam-cee-spot-counselling",
+  "/assam-cee-dates",
+  "/assam-cee-admit-card",
+  "/assam-cee-result",
+  "/assam-cee-counselling",
+  "/assam-engineering-colleges",
+  "/assam-cee-seat-matrix",
+  "/assam-cee-choice-filling",
+  "/previous-papers",
+  "/blog/assam-cee-marks-vs-rank-cse-aec-jec",
+  "/blog/repeated-chapters-assam-cee",
+  "/blog/assam-cee-vs-jee-main",
+  "/blog/avoid-negative-marking-assam-cee",
+  "/blog/assam-government-engineering-colleges-seat-matrix",
+  "/blog/dte-assam-btech-counselling-documents-prc-choice-filling",
+  ...Array.from({ length: 9 }, (_, index) => "/previous-papers/" + (2018 + index)),
+];
+const knownRoutePaths = new Set(routes.map(([path]) => path));
+const missingSitemapRoutes = sitemapPaths.filter((path) => path !== "/" && !knownRoutePaths.has(path));
+if (missingSitemapRoutes.length) {
+  throw new Error("Sitemap contains paths without prerendered route definitions: " + missingSitemapRoutes.join(", "));
+}
+if (new Set(sitemapPaths).size !== sitemapPaths.length) {
+  throw new Error("Sitemap contains duplicate URLs.");
+}
 const sitemapEntries = sitemapPaths.map((path) => {
-  const loc = origin + path;
-  const priority = path === "/" ? "1.0" : path.startsWith("/assam-cee-") ? "0.9" : "0.7";
-  const changefreq = path === "/" ? "daily" : "weekly";
-  return `  <url><loc>${loc}</loc><lastmod>${buildDate}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
+  const loc = origin + (path === "/" ? "/" : path);
+  return `  <url><loc>${loc}</loc></url>`;
 });
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
