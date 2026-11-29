@@ -2135,3 +2135,14 @@ html[data-theme="dark"] .new-home-hero .aspirant-counter>svg{color:#a8e6c9}
  .new-home-hero .aspirant-counter strong{font-size:21px}
  .new-home-hero .aspirant-counter-copy>span{font-size:11px}
 }
+
+
+/* Keep the live indicator on the same line as the visitor count on narrow phones. */
+@media(max-width:520px){
+  .new-home-hero .aspirant-counter{width:100%;max-width:100%;flex-wrap:nowrap;justify-content:flex-start;gap:9px;padding:12px 13px;min-height:58px}
+  .new-home-hero .aspirant-counter-dot{order:0;display:block;align-self:center;flex:0 0 9px;width:9px;height:9px;margin:0}
+  .new-home-hero .aspirant-counter-copy{order:1;display:flex;flex:1 1 auto;min-width:0;flex-wrap:nowrap;align-items:baseline;gap:5px;white-space:nowrap}
+  .new-home-hero .aspirant-counter strong{flex:0 0 auto;font-size:clamp(18px,5.4vw,22px)}
+  .new-home-hero .aspirant-counter-copy>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(9px,2.7vw,11px)}
+  .new-home-hero .aspirant-counter>svg{order:2;margin-left:auto;flex:0 0 16px}
+}
