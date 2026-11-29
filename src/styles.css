@@ -2146,3 +2146,30 @@ html[data-theme="dark"] .new-home-hero .aspirant-counter>svg{color:#a8e6c9}
   .new-home-hero .aspirant-counter-copy>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(9px,2.7vw,11px)}
   .new-home-hero .aspirant-counter>svg{order:2;margin-left:auto;flex:0 0 16px}
 }
+
+
+/* SmartPrep app feature comparison and transparent add-on pricing */
+.app-comparison-section{margin:48px 0 34px;padding:clamp(22px,4vw,42px);border:1px solid #dbe8e3;border-radius:24px;background:linear-gradient(145deg,#f7fbf9,#eef6f4)}
+.app-comparison-heading{max-width:760px;margin:0 auto 26px;text-align:center}
+.app-comparison-heading h2{margin:10px 0;color:#132c43;font:800 clamp(25px,3.6vw,36px)/1.14 Manrope,sans-serif;letter-spacing:-.8px}
+.app-comparison-heading p{margin:0;color:#617486;font-size:14px;line-height:1.75}
+.app-comparison-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.app-comparison-card{padding:22px;border:1px solid #dce7e3;border-radius:18px;background:#fff}
+.app-comparison-card>span,.app-comparison-pricing>div>span{color:#678071;font-size:10px;font-weight:900;letter-spacing:1.1px}
+.app-comparison-card h3{margin:9px 0 14px;color:#18334b;font:800 19px Manrope,sans-serif}
+.app-comparison-card ul{display:grid;gap:10px;margin:0;padding-left:19px;color:#52697a;font-size:13px;line-height:1.65}
+.app-comparison-smartprep{border-color:#a8d8c4;background:linear-gradient(145deg,#f2fbf6,#fff)}
+.app-comparison-smartprep h3{color:#126345}
+.app-comparison-pricing{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.app-comparison-pricing>div{padding:18px;border:1px solid #dce7e3;border-radius:16px;background:#fff}
+.app-comparison-pricing strong{display:block;margin:7px 0;color:#126345;font:800 25px Manrope,sans-serif}
+.app-comparison-pricing p{margin:0;color:#617486;font-size:12px;line-height:1.65}
+.app-comparison-note{margin:16px 0 0;color:#65798a;font-size:11px;line-height:1.7}
+.app-comparison-section>.actions{justify-content:center;margin-top:20px}
+html[data-theme="dark"] .app-comparison-section{border-color:#31485c;background:linear-gradient(145deg,#14283a,#172e3d)}
+html[data-theme="dark"] .app-comparison-heading h2,html[data-theme="dark"] .app-comparison-card h3{color:#edf6fb}
+html[data-theme="dark"] .app-comparison-heading p,html[data-theme="dark"] .app-comparison-card ul,html[data-theme="dark"] .app-comparison-pricing p,html[data-theme="dark"] .app-comparison-note{color:#bdcbd7}
+html[data-theme="dark"] .app-comparison-card,html[data-theme="dark"] .app-comparison-pricing>div{border-color:#354e61;background:#1b3042}
+html[data-theme="dark"] .app-comparison-smartprep{border-color:#397b65;background:#193a34}
+html[data-theme="dark"] .app-comparison-smartprep h3,html[data-theme="dark"] .app-comparison-pricing strong{color:#8ee0b6}
+@media(max-width:720px){.app-comparison-grid{grid-template-columns:1fr}.app-comparison-pricing{grid-template-columns:1fr}.app-comparison-section{padding:20px 16px}}
