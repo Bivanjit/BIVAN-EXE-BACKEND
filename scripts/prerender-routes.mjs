@@ -540,7 +540,13 @@ if (new Set(sitemapPaths).size !== sitemapPaths.length) {
 }
 const sitemapEntries = sitemapPaths.map((path) => {
   const loc = origin + (path === "/" ? "/" : path);
-  return `  <url><loc>${loc}</loc></url>`;
+  // Priority and changefreq are included for protocol completeness; Google ignores them.
+  // Add lastmod only when a page's significant content update date is known and verified.
+  const lastmodByPath = {
+    "/": "2026-11-30"
+  };
+  const lastmod = lastmodByPath[path] ? `<lastmod>${lastmodByPath[path]}</lastmod>` : "";
+  return `  <url><loc>${loc}</loc>${lastmod}<changefreq>monthly</changefreq><priority>1.0</priority></url>`;
 });
 const sitemap = [
   '<?xml version="1.0" encoding="UTF-8"?>',
