@@ -1,4 +1,4 @@
-import {ArrowRight,Heart,Sparkles,BookOpen,Database,GraduationCap,Lightbulb} from "lucide-react";
+import {ArrowRight,Heart,Sparkles,BookOpen,Database,GraduationCap,Lightbulb,Instagram,Linkedin,Facebook,Globe} from "lucide-react";
 import {Link} from "react-router-dom";
 import "./developer-story.css";
 
@@ -13,7 +13,7 @@ export default function DeveloperStory(){
    <div className="dev-story-kicker"><Sparkles size={15}/> A NOTE FROM THE PERSON BEHIND SMARTPREP AXOM</div>
    <h1>Hello, hi! 👋<br/><span>There's a little story</span><br/>behind this project.</h1>
    <p className="dev-story-lead">SmartPrep Axom didn't begin as a business idea. It began with one Assam CEE aspirant getting frustrated with the same problems that other students face.</p>
-   <div className="dev-story-anon dev-story-founder"><GraduationCap size={20}/><p><b>Built by Bivanjit Paul</b><br/>Founder & Developer of SmartPrep Axom · Web Developer<br/><a href="https://www.instagram.com/biv_annn/" target="_blank" rel="noopener noreferrer" aria-label="Follow Bivanjit Paul on Instagram">@biv_annn · Instagram ↗</a></p></div>
+   <div className="dev-story-anon dev-story-founder"><GraduationCap size={20}/><div className="dev-story-founder-copy"><p><b>Built by Bivanjit Paul</b><br/>Founder &amp; Developer of SmartPrep Axom · Web Developer</p><div className="dev-story-social"><a href="https://bivan.bronaxis.in/" target="_blank" rel="noopener noreferrer" aria-label="Bivanjit Paul personal website"><Globe size={17}/> Website</a><a href="https://www.instagram.com/biv_annnn?knvt=MWhqa2YyOG1zejllbA==" target="_blank" rel="noopener noreferrer" aria-label="Bivanjit Paul on Instagram"><Instagram size={17}/> @biv_annnn</a><a href="https://www.linkedin.com/in/bivanjit-paul-29758a286?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="Bivanjit Paul on LinkedIn"><Linkedin size={17}/> LinkedIn</a><a href="https://www.facebook.com/share/1AMfeqm3gA/" target="_blank" rel="noopener noreferrer" aria-label="Bivanjit Paul on Facebook"><Facebook size={17}/> Facebook</a></div></div></div>
    <div className="dev-story-scroll">A little more of the story <span>↓</span></div>
   </section>
   <section className="dev-story-section"><div className="dev-story-section-head"><span>01 · WHERE IT STARTED</span><h2>I remember how difficult the preparation felt.</h2><p>When I was preparing for Assam CEE, I often struggled to find questions specifically useful for this exam. I wanted to practise more, understand the pattern and solve actual previous-year questions, but even getting to the material could become a task of its own. Some websites asked me to create an account before I could reach a paper. Then came promotional emails, confusing download steps and paid PYQ access. It felt frustrating when all I wanted was to sit down and solve questions.</p></div>
