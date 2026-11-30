@@ -122,3 +122,6 @@ html[data-theme=light] .dev-story-page .dev-story-thanks{
  background:linear-gradient(110deg,#e6f5ff,#f0ebff)!important;
  color:#193c61!important;
 }
+
+
+.dev-story-founder-copy{min-width:0}.dev-story-founder-copy>p{margin:0 0 10px}.dev-story-social{display:flex;flex-wrap:wrap;gap:9px}.dev-story-social a,.footer-social a{display:inline-flex;align-items:center;gap:7px;text-decoration:none}.dev-story-social a{padding:7px 10px;border:1px solid rgba(255,255,255,.28);border-radius:999px;color:inherit;font-size:13px;background:rgba(255,255,255,.08)}.dev-story-social a:hover,.footer-social a:hover{opacity:.8}.footer-social{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:18px 0}.footer-social h4{width:100%;margin:0}.footer-social a{font-size:14px;color:inherit}
