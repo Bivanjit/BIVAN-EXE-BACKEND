@@ -542,7 +542,7 @@ const sitemapEntries = sitemapPaths.map((path) => {
   const loc = origin + (path === "/" ? "/" : path);
   // Priority and changefreq are included for protocol completeness; Google ignores them.
   // Add lastmod only when a page's significant content update date is known and verified.
-  const lastmod = "<lastmod>2026-11-29</lastmod>";
+  const lastmod = `<lastmod>${buildDate}</lastmod>`;
   return `  <url><loc>${loc}</loc>${lastmod}<changefreq>monthly</changefreq><priority>1.0</priority></url>`;
 });
 const sitemap = [
