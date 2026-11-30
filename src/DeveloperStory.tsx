@@ -1,4 +1,4 @@
-import {ArrowRight,Heart,LockKeyhole,Sparkles,BookOpen,Database,GraduationCap,Lightbulb} from "lucide-react";
+import {ArrowRight,Heart,Sparkles,BookOpen,Database,GraduationCap,Lightbulb} from "lucide-react";
 import {Link} from "react-router-dom";
 import "./developer-story.css";
 
