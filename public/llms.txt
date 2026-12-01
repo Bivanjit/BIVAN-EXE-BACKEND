@@ -1,0 +1,8 @@
+# SmartPrep Axom
+
+See the build-generated, comprehensive AI-readable index at https://smartprepaxom.bronaxis.in/llms.txt.
+
+Canonical site: https://smartprepaxom.bronaxis.in/
+XML sitemap: https://smartprepaxom.bronaxis.in/sitemap.xml
+
+SmartPrep Axom is an independent Assam CEE preparation platform by Bronaxis. It provides public Physics, Chemistry and Mathematics study resources, published Assam CEE PYQ records, CEE Intelligence, preparation tools and college-admission research. Verify current exam and admission rules with ASTU and DTE Assam.
