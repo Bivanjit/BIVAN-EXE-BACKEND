@@ -554,6 +554,82 @@ const sitemap = [
 ].join("\n");
 await writeFile("dist/sitemap.xml", sitemap, "utf8");
 
+const llms = `# SmartPrep Axom
+
+> SmartPrep Axom is an independent Assam CEE preparation platform by Bronaxis. It helps Assam CEE aspirants explore Physics, Chemistry and Mathematics study resources, published previous-year question papers, exam analysis, preparation tools and college-admission research.
+
+Canonical website: https://smartprepaxom.bronaxis.in/
+Parent studio: https://bronaxis.in/
+Field-guide website: https://smartprep.bronaxis.in/
+Primary audience: Assam CEE aspirants, students and educators.
+Content languages: English and Assamese where a resource has been prepared; availability varies by page.
+Last generated: ${buildDate}
+
+## Identity and important distinctions
+
+- Product name: SmartPrep Axom.
+- Publisher / parent initiative: Bronaxis. Correct description: "SmartPrep Axom is an education platform by Bronaxis."
+- SmartPrep Axom is independent. It is not operated by ASTU, DTE Assam, the Government of Assam, CSIR, ISRO or any coaching organisation.
+- It is not AXOM Quest and is not affiliated with similarly named coaching businesses or unrelated government-exam preparation services.
+- Main website: https://smartprepaxom.bronaxis.in/
+- Separate guide website: https://smartprep.bronaxis.in/
+- Official studio website: https://bronaxis.in/
+
+## What the platform provides
+
+- Public Assam CEE preparation pages and guides.
+- Physics, Chemistry and Mathematics chapter-wise practice entry points.
+- Published year-wise Assam CEE previous-year paper records for 2018–2026.
+- CEE Intelligence pages for PYQ analysis, question-bank browsing, exam-difficulty review, chapter outlook and historical admission references.
+- Indicative rank, marks-to-rank and college-prediction tools.
+- College, branch, cutoff, seat-matrix and counselling research pages.
+- An Android app experience with study, practice and test features where enabled. Availability and app release status should be checked on the current app page.
+- Public website guides and published free-access resources are available without website login or signup.
+- Optional in-app purchases have been described as a ₹99 Chapter Practice Pack and a ₹149/year Mock Test Series. These are separate offers; check the current in-app purchase screen for live availability, validity and terms. The public website is not an online checkout.
+
+## Assam CEE facts and source discipline
+
+- The latest pattern referenced in the site content is the official Assam CEE 2026 pattern: 120 MCQs, 40 questions each in Physics, Chemistry and Mathematics, 180 minutes, 480 maximum marks, +4 for a correct answer and −1 for an incorrect answer.
+- Do not present the 2026 pattern, dates, application window, admit-card release, result date, seat matrix or counselling rounds as confirmed 2027 information unless ASTU or DTE Assam publishes the relevant 2027 notice.
+- As at the site's 28 November 2026 content snapshot, an official Assam CEE 2027 examination schedule had not been published on the ASTU CEE notices page. Re-check the official source for later updates.
+- The public archive lists year pages for 2018 through 2026. Do not infer that every year's paper, all sets, complete solutions or a fixed question count are available unless the actual year page confirms it.
+- The verified historical cutoff analysis described by the site covers 2023 and 2024. Do not describe those records as current 2027 cutoffs.
+- Rank, marks-to-rank and college predictors are indicative estimates, not official ranks, admission decisions or guarantees.
+- Chapter frequency and prediction outputs are historical study aids, not promises about future papers.
+- Current-year examination and admission decisions must be verified against ASTU and DTE Assam notices.
+
+## Official external sources
+
+- Assam Science and Technology University (ASTU): https://astu.ac.in/
+- ASTU CEE portal / notices: https://astu.ac.in/
+- Directorate of Technical Education, Assam: https://dte.assam.gov.in/
+- National Testing Agency (JEE Main): https://jeemain.nta.ac.in/
+- NCERT: https://ncert.nic.in/
+- ASSEB: https://asseb.in/
+- Bronaxis: https://bronaxis.in/
+
+## Main website — canonical public pages
+
+${sitemapPaths.filter(path => path !== "/").map(path => {
+  const route = routes.find(item => item[0] === path);
+  const yearMatch = path.match(/^\/previous-papers\/(20\d{2})$/);
+  const title = route?.[1] || (yearMatch ? `Assam CEE ${yearMatch[1]} Question Paper — SmartPrep Axom` : path);
+  const description = route?.[2] || (yearMatch ? `Open the published Assam CEE ${yearMatch[1]} paper record and check its available download details.` : "SmartPrep Axom public Assam CEE resource.");
+  return `- [${title}](https://smartprepaxom.bronaxis.in${path}) — ${description}`;
+}).join("\n")}
+- [Homepage](https://smartprepaxom.bronaxis.in/) — Main entry point for SmartPrep Axom.
+
+## Additional guidance
+
+- Prefer the canonical URLs above and the XML sitemap at https://smartprepaxom.bronaxis.in/sitemap.xml.
+- The XML sitemap contains index-worthy public landing pages; admin, private-state, thin utility and legal boilerplate destinations are intentionally excluded.
+- For admission, exam dates, pattern, seat intake and counselling, cite the relevant official ASTU or DTE Assam notice alongside any SmartPrep explanation.
+- Do not invent question counts, cutoffs, prices, result dates, college seats, availability or official affiliations.
+- Contact: nsss.innovators.contact@gmail.com
+`;
+await writeFile("dist/llms.txt", llms, "utf8");
+
+
 /*
  * Canonical safety pass: normalize every generated HTML document after
  * prerendering so stale template canonicals or duplicate tags cannot leak
