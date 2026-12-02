@@ -1,10 +1,7 @@
 {
   "version": 1,
   "include": [
-    "/admin",
-    "/admin/*",
-    "/adminlogin",
-    "/adminlogin/*"
+    "/*"
   ],
   "exclude": []
 }
