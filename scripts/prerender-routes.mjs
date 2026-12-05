@@ -5,6 +5,7 @@ const origin="https://smartprepaxom.bronaxis.in";
 const routes=[
  ["/about","About SmartPrep Axom","Learn about SmartPrep Axom, an independent Assam CEE preparation project and its study resources."],
  ["/about-developer","About the Developer | SmartPrep Axom","Read the story behind SmartPrep Axom: an independent Assam CEE preparation project built by an aspirant to make useful study resources easier to access and affordable."],
+ ["/creator-credit","Creator Credit | Ronin — SmartPrep Axom","Creator credit for Ronin, with an overview of SmartPrep Axom’s Assam CEE study resources, practice tools, exam insights and admission-planning features."],
  ["/practice","Chapter-wise Practice | SmartPrep Axom","Explore structured Assam CEE practice by Physics, Chemistry and Mathematics."],
  ["/practice/physics","Physics Practice | SmartPrep Axom","Practise Physics questions and strengthen concepts for Assam CEE."],
  ["/practice/chemistry","Chemistry Practice | SmartPrep Axom","Practise Chemistry questions and revise key Assam CEE topics."],
@@ -451,7 +452,7 @@ for(const [path,title,description] of routes){
  const canonical=origin+path;
  let html=template.replace(/<title>[^<]*<\/title>/i,`<title>${esc(title)}</title>`);
  html=setMeta(html,'<meta\\s+name="description"[^>]*>',`<meta name="description" content="${esc(description)}" />`);
- html=setMeta(html,'<meta\\s+name="robots"[^>]*>','<meta name="robots" content="index, follow, max-image-preview:large" />');
+ html=setMeta(html,'<meta\\s+name="robots"[^>]*>',path==="/creator-credit"?'<meta name="robots" content="noindex, nofollow" />':'<meta name="robots" content="index, follow, max-image-preview:large" />');
  html=setMeta(html,'<link\\s+rel="canonical"[^>]*>',`<link rel="canonical" href="${canonical}" />`);
  html=setMeta(html,'<meta\\s+property="og:url"[^>]*>',`<meta property="og:url" content="${canonical}" />`);
  html=setMeta(html,'<meta\\s+property="og:title"[^>]*>',`<meta property="og:title" content="${esc(title)}" />`);
