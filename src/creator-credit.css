@@ -1,0 +1,47 @@
+.creator-credit-page{overflow:hidden;color:var(--text,#17243a);background:radial-gradient(ellipse at 12% 8%,rgba(92,154,255,.13),transparent 32%),radial-gradient(ellipse at 90% 34%,rgba(255,173,90,.1),transparent 30%),var(--page,#f7f9fd)}
+.creator-credit-hero{position:relative;isolation:isolate;min-height:480px;padding:82px max(24px,calc((100% - 1040px)/2)) 44px;background:linear-gradient(135deg,#091c3d 0%,#153f70 48%,#5b3b87 100%);color:#fff;overflow:hidden}
+.creator-credit-hero:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;background-image:radial-gradient(rgba(255,255,255,.8) .7px,transparent .7px);background-size:18px 18px;mask-image:linear-gradient(90deg,#000,transparent)}
+.creator-credit-orb{position:absolute;border-radius:50%;filter:blur(3px);z-index:-1;animation:creator-credit-float 9s ease-in-out infinite alternate}
+.creator-credit-orb-one{width:340px;height:340px;right:8%;top:2%;background:radial-gradient(circle at 35% 35%,#72d4ff66,#ab7bff22 65%,transparent 70%)}
+.creator-credit-orb-two{width:250px;height:250px;right:30%;bottom:-100px;background:radial-gradient(circle,#ffcb6b55,transparent 70%);animation-delay:-3s}
+.creator-credit-kicker,.creator-credit-intro>span,.creator-credit-purpose>div>span,.creator-credit-end>span{display:inline-flex;align-items:center;gap:9px;font-size:10px;letter-spacing:.17em;font-weight:900;color:#3984bd}
+.creator-credit-kicker{color:#b9e7ff}
+.creator-credit-hero h1{font:900 clamp(48px,8vw,86px)/1.02 Manrope,Inter,sans-serif;letter-spacing:-.06em;margin:28px 0 14px;color:#fff}
+.creator-credit-hero h1 span{color:#a8ddff}
+.creator-credit-lead{font-size:17px;line-height:1.8;color:#e7f1ff;max-width:650px;margin:0}
+.creator-credit-signature{display:flex;align-items:center;gap:14px;width:max-content;max-width:100%;margin-top:32px;padding:15px 19px;border:1px solid #ffffff35;border-radius:18px;background:#ffffff12;backdrop-filter:blur(14px)}
+.creator-credit-avatar{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#ffffff18;color:#a8ddff}
+.creator-credit-signature>div:last-child{display:grid;gap:4px}
+.creator-credit-signature strong{font:900 15px Manrope;color:#fff;letter-spacing:.12em}
+.creator-credit-signature span{font-size:12px;color:#e1edfc}
+.creator-credit-scroll{margin-top:50px;color:#c5d8ee;font-size:11px;letter-spacing:.08em}
+.creator-credit-scroll span{display:inline-block;margin-left:10px;animation:creator-credit-bob 1.4s infinite}
+.creator-credit-section{width:min(1040px,calc(100% - 36px));margin:0 auto;padding:72px 0}
+.creator-credit-intro{max-width:760px}
+.creator-credit-section h2{font:850 clamp(29px,4vw,46px)/1.12 Manrope,Inter,sans-serif;letter-spacing:-.04em;margin:14px 0;color:var(--text,#17243a)}
+.creator-credit-section p{font-size:14px;line-height:1.9;color:var(--muted,#65758a)}
+.creator-credit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:30px}
+.creator-credit-card{position:relative;padding:24px;border:1px solid var(--border,#e0e6ef);border-radius:21px;background:var(--surface,#fff);box-shadow:0 14px 40px #1d36520b}
+.creator-credit-card>span{position:absolute;right:19px;top:20px;color:#8393a8;font-size:11px;font-weight:900}
+.creator-credit-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;margin-bottom:20px;background:#eaf3ff;color:#2872c1}
+.creator-credit-icon-1{background:#e9fbf2;color:#169b70}.creator-credit-icon-2{background:#fff1e8;color:#d87936}.creator-credit-icon-3{background:#f0ebff;color:#7558c5}.creator-credit-icon-4{background:#e6f7fb;color:#21839b}
+.creator-credit-card h3{font:800 17px Manrope;margin:0 0 9px;color:var(--text,#17243a)}
+.creator-credit-card p{font-size:12px;line-height:1.8;margin:0}
+.creator-credit-purpose{display:grid;grid-template-columns:1.3fr .7fr;gap:38px;align-items:center;border-top:1px solid var(--border,#e1e7ef);border-bottom:1px solid var(--border,#e1e7ef)}
+.creator-credit-note{display:grid;gap:14px;justify-items:start;padding:30px;border-radius:24px;background:linear-gradient(145deg,#153e71,#416cb0 65%,#8c65ad);color:#fff;box-shadow:0 25px 60px #224b802b}
+.creator-credit-note svg{color:#ffe08c}.creator-credit-note strong{font:850 24px/1.2 Manrope}.creator-credit-note small{color:#dceaff;font-size:12px}
+.creator-credit-end{padding-bottom:88px}
+.creator-credit-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:23px}
+.creator-credit-actions a{display:inline-flex;align-items:center;gap:9px;padding:13px 16px;border-radius:12px;background:#174a83;color:#fff;text-decoration:none;font-size:12px;font-weight:800;transition:transform .2s,box-shadow .2s}
+.creator-credit-actions a:hover{transform:translateY(-3px);box-shadow:0 12px 25px #174a8333}
+.creator-credit-thanks{margin-top:25px;padding:20px 0;border-top:1px solid var(--border,#dce4ef);font-size:13px;color:var(--muted,#65758a)}
+html[data-theme=dark] .creator-credit-page{background:#101722;color:#e8eef8}
+html[data-theme=dark] .creator-credit-section h2,html[data-theme=dark] .creator-credit-card h3{color:#f4f7fc}
+html[data-theme=dark] .creator-credit-section p,html[data-theme=dark] .creator-credit-card p,html[data-theme=dark] .creator-credit-thanks{color:#c5d0df}
+html[data-theme=dark] .creator-credit-card{background:#192536;border-color:#3b4b61}
+html[data-theme=dark] .creator-credit-card>span{color:#b8c7da}
+html[data-theme=dark] .creator-credit-intro>span,html[data-theme=dark] .creator-credit-purpose>div>span,html[data-theme=dark] .creator-credit-end>span{color:#8bcaff}
+@keyframes creator-credit-float{to{transform:translate3d(-25px,25px,0) scale(1.08)}}
+@keyframes creator-credit-bob{50%{transform:translateY(5px)}}
+@media(max-width:700px){.creator-credit-hero{min-height:0;padding:65px 23px 36px}.creator-credit-hero h1{font-size:clamp(44px,11vw,62px)}.creator-credit-lead{font-size:15px}.creator-credit-section{padding:52px 0}.creator-credit-grid,.creator-credit-purpose{grid-template-columns:1fr}.creator-credit-card{padding:21px}.creator-credit-note{padding:25px}}
+@media(prefers-reduced-motion:reduce){.creator-credit-page *{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
